@@ -1,0 +1,40 @@
+name: unzip-photos
+on:
+  push:
+    paths:
+      - 'incoming/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: unzip
+  cancel-in-progress: false
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip new photo packs
+        run: |
+          shopt -s nullglob
+          zips=(incoming/*.zip)
+          [ ${#zips[@]} -eq 0 ] && exit 0
+          for z in "${zips[@]}"; do
+            name=$(basename "$z" .zip)
+            cat=${name%%-part*}
+            mkdir -p "$cat/parts"
+            unzip -o -q "$z" -d "$cat"
+            mv "$cat/photos.json" "$cat/parts/$name.json"
+            git rm -q "$z"
+          done
+          for d in */parts; do
+            c=${d%/parts}
+            jq -s 'add' "$d"/*.json > "$c/photos.json"
+          done
+          touch .nojekyll
+          git config user.name "mido-bot"
+          git config user.email "mido-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Add photos from packs" || exit 0
+          git pull --rebase -q || true
+          git push
