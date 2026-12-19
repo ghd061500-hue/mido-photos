@@ -7,13 +7,6 @@
     "thumb": "https://ghd061500-hue.github.io/mido-photos/booth/thumb/booth-0005.webp"
   },
   {
-    "file": "popup-0010",
-    "alt": "카카오프렌즈 MAC 팝업 전경 - 입체조형물 제작 시공 사례 - (주)미도디자인",
-    "q": 2,
-    "large": "https://ghd061500-hue.github.io/mido-photos/popup/popup-0010.webp",
-    "thumb": "https://ghd061500-hue.github.io/mido-photos/popup/thumb/popup-0010.webp"
-  },
-  {
     "file": "booth-0827",
     "alt": "브릴리언트 전시대 그래픽 - 입체조형물 제작 시공 사례 - (주)미도디자인",
     "q": 2,
@@ -33,5 +26,12 @@
     "q": 1,
     "large": "https://ghd061500-hue.github.io/mido-photos/photozone/photozone-0024.webp",
     "thumb": "https://ghd061500-hue.github.io/mido-photos/photozone/thumb/photozone-0024.webp"
+  },
+  {
+    "file": "popup-0010",
+    "alt": "카카오프렌즈 MAC 팝업 전경 - 입체조형물 제작 시공 사례 - (주)미도디자인",
+    "q": 2,
+    "large": "https://ghd061500-hue.github.io/mido-photos/popup/popup-0010.webp",
+    "thumb": "https://ghd061500-hue.github.io/mido-photos/popup/thumb/popup-0010.webp"
   }
 ]
