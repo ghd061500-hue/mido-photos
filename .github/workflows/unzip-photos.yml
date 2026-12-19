@@ -29,7 +29,7 @@ jobs:
           done
           for d in */parts; do
             c=${d%/parts}
-            jq -s 'add' "$d"/*.json > "$c/photos.json"
+            jq -s 'add | unique_by(.file)' "$d"/*.json > "$c/photos.json"
           done
           touch .nojekyll
           git config user.name "mido-bot"
